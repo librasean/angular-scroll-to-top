@@ -1,6 +1,6 @@
 angular.module('scrollToTop',[])
 .component('scrollToTop',  {
-    controller: function($window, $scope) {
+    controller: ['$window', '$scope', function($window, $scope) {
         $scope.scrollToTop = function() {
             var id = requestAnimationFrame(smoothScrollUp);
             changeFade("fadeOut");
@@ -18,9 +18,9 @@ angular.module('scrollToTop',[])
 
         $scope.atTop = function(){
             if($window.pageYOffset < 50) {
+                changeFade("fadeIn");
                 return true;
             }
-            changeFade("fadeIn");
             return false;
         };
 
@@ -30,11 +30,16 @@ angular.module('scrollToTop',[])
             $scope.fade = newFade;
         };
 
-        angular.element($window).bind("scroll", function() {
+        function onScroll() {
             $scope.visible = false;
             $scope.$apply();
+        }
+
+        angular.element($window).on("scroll", onScroll);
+        $scope.$on("$destroy", function() {
+            angular.element($window).off("scroll", onScroll);
         });
-    },
+    }],
     template: `<div style="top: auto;right: 20px;bottom: 20px;left: auto;position: fixed !important;">
 <span
     ng-if="!atTop()" 

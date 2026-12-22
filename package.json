@@ -1,18 +1,26 @@
 {
   "name": "angular-scroll-to-top",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "No dependencies angular scroll to top component for angular 1",
   "main": "scrollToTop.js",
+  "files": [
+    "scrollToTop.js",
+    "scroll.css"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
-  "repository" :
-  { "type" : "git"
-  , "url" : "https://github.com/librasean/angular-scroll-to-top.git"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/librasean/angular-scroll-to-top.git"
   },
   "author": "sanelson87@gmail.com",
   "license": "ISC",
-  "dependencies": {
+  "peerDependencies": {
     "angular": "^1.6.2"
+  },
+  "devDependencies": {
+    "angular": "^1.8.3",
+    "jsdom": "^31.3.0"
   }
 }
